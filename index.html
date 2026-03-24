@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingliz tili | To'liq lug'at</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🌟</span>
+                <span>English<span class="logo-highlight">Master</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-page="home">🏠 Bosh sahifa</a></li>
+                <li><a href="#" data-page="levels">📚 So'zlar</a></li>
+                <li><a href="#" data-page="quiz">✍️ Test</a></li>
+                <li><a href="#" data-page="progress">📊 Mening natijam</a></li>
+            </ul>
+            <div class="user-info">
+                <span id="pointsDisplay">⭐ 0 ball</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Bosh sahifa -->
+        <div id="homePage" class="page active-page">
+            <div class="hero">
+                <h1>Ingliz tilini <span class="highlight">mukammal</span> o'rganing</h1>
+                <p>4000+ eng ko'p ishlatiladigan so'zlar | 10 daraja | Har bir darajada 30 ta so'z</p>
+                <button class="btn-primary" id="startLearningBtn">🚀 O'rganishni boshlash</button>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-number" id="totalWordsCount">0</div>
+                    <div class="stat-label">O'rganilgan so'zlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-number" id="totalQuizCount">0</div>
+                    <div class="stat-label">To'g'ri javoblar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-number" id="totalPoints">0</div>
+                    <div class="stat-label">To'plangan ball</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-number" id="completedLevels">0</div>
+                    <div class="stat-label">To'liq o'zlashtirilgan daraja</div>
+                </div>
+            </div>
+
+            <div class="daily-word">
+                <h3>🌟 Bugungi so'z</h3>
+                <div class="daily-word-card">
+                    <div class="daily-word-eng" id="dailyWord">Loading...</div>
+                    <div class="daily-word-uz" id="dailyTranslation">Yuklanmoqda...</div>
+                    <div class="daily-word-level" id="dailyLevel"></div>
+                    <button class="btn-small" id="nextDailyWord">Keyingi so'z →</button>
+                </div>
+            </div>
+
+            <div class="quick-levels">
+                <h3>📖 Darajalar</h3>
+                <div class="levels-preview" id="levelsPreview"></div>
+            </div>
+        </div>
+
+        <!-- Darajalar sahifasi -->
+        <div id="levelsPage" class="page">
+            <div class="page-header">
+                <h2>📚 So'zlar darajalar bo'yicha</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="So'z qidirish...">
+                    <span>🔍</span>
+                </div>
+            </div>
+            <div class="levels-tabs" id="levelsTabs"></div>
+            <div class="words-container" id="wordsContainer"></div>
+        </div>
+
+        <!-- Test sahifasi -->
+        <div id="quizPage" class="page">
+            <div class="page-header">
+                <h2>✍️ Bilimingizni sinab ko'ring</h2>
+                <p>Har bir testda 20 ta savol, har bir to'g'ri javob uchun 10 ball</p>
+                <div class="quiz-level-select">
+                    <label>Daraja tanlang:</label>
+                    <select id="quizLevelSelect">
+                        <option value="all">Barcha darajalar</option>
+                    </select>
+                </div>
+            </div>
+            <div class="quiz-container" id="quizContainer">
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div class="quiz-controls">
+                    <button class="btn-secondary" id="nextQuestionBtn" style="display: none;">Keyingi savol →</button>
+                    <button class="btn-primary" id="checkAnswerBtn">Javobni tekshirish</button>
+                </div>
+                <div class="quiz-progress" id="quizProgress"></div>
+            </div>
+            <div class="quiz-result" id="quizResult" style="display: none;">
+                <h3>🎉 Test yakunlandi!</h3>
+                <p id="resultText"></p>
+                <button class="btn-primary" id="restartQuizBtn">Qayta boshlash</button>
+            </div>
+        </div>
+
+        <!-- Progress sahifasi -->
+        <div id="progressPage" class="page">
+            <div class="page-header">
+                <h2>📊 Mening natijalarim</h2>
+            </div>
+            <div class="progress-stats">
+                <div class="progress-card">
+                    <h3>📈 Umumiy statistika</h3>
+                    <div class="progress-item">
+                        <span>O'rganilgan so'zlar</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="wordsProgressFill" style="width: 0%"></div>
+                        </div>
+                        <span id="wordsProgressText">0 / 0</span>
+                    </div>
+                    <div class="progress-item">
+                        <span>Test natijalari</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
+                        </div>
+                        <span id="quizProgressText">0%</span>
+                    </div>
+                </div>
+                <div class="progress-card">
+                    <h3>🏆 Darajalar bo'yicha progress</h3>
+                    <div id="levelsProgressList"></div>
+                </div>
+            </div>
+            <button class="btn-secondary" id="resetProgressBtn">🔄 Progressni tozalash</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 EnglishMaster - 4000+ eng ko'p ishlatiladigan inglizcha so'zlar</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
